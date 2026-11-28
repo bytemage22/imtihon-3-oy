@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --header-bg: #fff;
+  --main-bg: #fafafa;
+  --text-1: #111517;
+  --text-2: #848484;
+  --shadow: 0 2px 6px rgb(192, 188, 188);
+  --shadow-card: 0px 0px 8px rgb(192, 188, 188);
+}
+
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  max-width: 1340px;
+  padding: 0 30px;
+}
+
+/* > DARK MODE: */
+
+body {
+  background: var(--bg);
+  color: #111;
+  transition: 0.3s;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+#theme-toggle {
+  display: none;
+}
+
+label {
+  width: 108px;
+  height: 22px;
+  display: flex;
+  cursor: pointer;
+  font-size: 16px;
+  align-items: end;
+  font-weight: 600;
+  gap: 8px;
+}
+
+/* 🌙 Checkbox is checked → body becomes dark */
+body:has(#theme-toggle:checked) {
+  --header-bg: #2b3844;
+  --main-bg: #202c36;
+  --text-1: #fff;
+  --text-2: #fff;
+  --shadow: 0 2px 6px rgb(13, 11, 11);
+  --shadow-card: 0px 0px 8px rgb(9, 6, 6);
+
+  select {
+    background-image: url(../images/expand-more-white.svg);
+  }
+
+  .search-icon {
+    background-image: url(../images/search.svg);
+  }
+
+  .moon-icon {
+    background-image: url(../images/Path.svg);
+  }
+}
+
+/* Change button too */
+body:has(#theme-toggle:checked) label {
+  color: white;
+}
+
+/* > HEADER */
+
+header {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  box-shadow: var(--shadow);
+  transition: 0.3s ease;
+  background-color: var(--header-bg);
+  position: relative;
+  z-index: 10;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.moon-icon {
+  width: 20px;
+  height: 20px;
+  background-image: url(../images/moon-icon.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-1);
+}
