@@ -1,3 +1,5 @@
+/* DARK MODE */
+
 let isDarkMode = JSON.parse(localStorage.getItem('isDarkMode')) || false;
 
 if (isDarkMode) {
@@ -29,16 +31,61 @@ function lightMode() {
   document.querySelector('.moon-icon').style.backgroundImage = 'url(../images/moon-icon.svg)';
   isDarkMode = false;
 }
+/* FETCH DATA */
 
-async function getCountries(url) {
+async function getCountries(url, fun) {
   try {
     const response = await fetch(url);
+
+    
     if (!response) {
-      throw new Error("Yuklaşda muammo yuzaga keldi.");
-    } 
+      throw new Error("Yuklaşda muammo yuzaga keldi");
+    }
+    
+    const jsonData = await response.json();
+    const data = jsonData.data;
+    
+    fun(data);
   } catch (error) {
-       
+    document.querySelector('.country-cards').innerHTML = "❌ Yuklaşda muammo yuzaga keldi";
+    console.error(error);
   }
 }
 
-getCountries('youtube.com');
+getCountries('https://countries-api-steel-theta.vercel.app/api/countries', updateUi);
+
+function updateUi(countriesData) {
+  let html = '';
+
+  countriesData.forEach(country => {
+    html += `
+      <a href="./pages/country.html" class="card">
+        <img src="${country.flag}" class="card-top">
+        <div class="card-bottom">
+          <h3>${country.name}</h3>
+          <p><span class="bold-text">Population: </span> ${country.population}</p>
+          <p><span class="bold-text">Region: </span> ${country.region}</p>
+          <p><span class="bold-text">Capital: </span> ${country.capital}</p>
+        </div>
+      </a>
+    `;
+  });
+  document.querySelector('.country-cards').innerHTML = html;
+}
+
+const inputElement = document.querySelector('input');
+const selectElement = document.querySelector('select');
+
+inputElement.addEventListener('keyup', () => {
+  searchCountry();
+});
+
+function searchCountry() {
+  const name = inputElement.value.toLowerCase();
+  const region = selectElement.value;
+  getCountries(`https://countries-api-steel-theta.vercel.app/api/countries?name=${name}&region=${region}`, updateUi);
+};
+
+selectElement.addEventListener('change', () => {
+  searchCountry();
+});
