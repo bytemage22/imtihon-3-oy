@@ -23,7 +23,7 @@ body {
   --button-bg: #fafafa;
 }
 
-body:has(#theme-toggle:checked) {
+body.dark-mode {
   --header-bg: #2b3844;
   --main-bg: #202c36;
   --text-1: #fff;
@@ -33,9 +33,10 @@ body:has(#theme-toggle:checked) {
   --shadow-border-card: 0px 0px 4px rgb(32, 32, 33);
   --button-bg: var(--header-bg);
 
-  .arrow {
-    background-image: url(../images/arrow-light.svg);
-  }
+}
+
+body.dark-mode .arrow {
+  background-image: url(../images/arrow-light.svg);
 }
 
 /* > MAIN */

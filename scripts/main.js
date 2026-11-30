@@ -38,7 +38,7 @@ async function getCountries(url, fun) {
     const response = await fetch(url);
 
     
-    if (!response) {
+    if (!response.ok) {
       throw new Error("Yuklaşda muammo yuzaga keldi");
     }
     
@@ -59,15 +59,15 @@ function updateUi(countriesData) {
 
   countriesData.forEach(country => {
     html += `
-      <a href="./pages/country.html" class="card">
+      <div class="card" data-code="${country.code}">
         <img src="${country.flag}" class="card-top">
         <div class="card-bottom">
           <h3>${country.name}</h3>
-          <p><span class="bold-text">Population: </span> ${country.population}</p>
+          <p><span class="bold-text">Population: </span> ${country.population.toLocaleString()}</p>
           <p><span class="bold-text">Region: </span> ${country.region}</p>
           <p><span class="bold-text">Capital: </span> ${country.capital}</p>
         </div>
-      </a>
+      </div>
     `;
   });
   document.querySelector('.country-cards').innerHTML = html;
@@ -88,4 +88,14 @@ function searchCountry() {
 
 selectElement.addEventListener('change', () => {
   searchCountry();
+});
+
+document.querySelector(".country-cards").addEventListener("click", (event) => {
+  const card = event.target.closest(".card");
+
+  if (!card) return;
+
+  const countryCode = card.dataset.code;
+
+  window.location.href = `../page.html?code=${countryCode}`;
 });
