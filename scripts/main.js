@@ -97,5 +97,5 @@ document.querySelector(".country-cards").addEventListener("click", (event) => {
 
   const countryCode = card.dataset.code;
 
-  window.location.href = `../page.html?code=${countryCode}`;
+  window.location.href = `./page.html?code=${countryCode}`;
 });
