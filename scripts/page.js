@@ -19,12 +19,12 @@ document.querySelector('.toggle-button').addEventListener('click', () => {
 
 function darkMode() {
   document.body.classList.add('dark-mode');
-  document.querySelector('.moon-icon').style.backgroundImage = 'url(../images/Path.svg)';
+  document.querySelector('.moon-icon').style.backgroundImage = 'url(./images/Path.svg)';
 }
 
 function lightMode() {
   document.body.classList.remove('dark-mode');
-  document.querySelector('.moon-icon').style.backgroundImage = 'url(../images/moon-icon.svg)';
+  document.querySelector('.moon-icon').style.backgroundImage = 'url(./images/moon-icon.svg)';
 }
 
 const params = new URLSearchParams(window.location.search);

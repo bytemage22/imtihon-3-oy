@@ -19,16 +19,16 @@ document.querySelector('.toggle-button').addEventListener('click', () => {
 
 function darkMode() {
   document.body.classList.add('dark-mode')
-  document.querySelector('select').style.backgroundImage = 'url(../images/expand-more-white.svg)';
-  document.querySelector('.search-icon').style.backgroundImage = 'url(../images/search.svg)';
-  document.querySelector('.moon-icon').style.backgroundImage = 'url(../images/Path.svg)';
+  document.querySelector('select').style.backgroundImage = 'url(./images/expand-more-white.svg)';
+  document.querySelector('.search-icon').style.backgroundImage = 'url(./images/search.svg)';
+  document.querySelector('.moon-icon').style.backgroundImage = 'url(./images/Path.svg)';
   isDarkMode = true;
 }
 function lightMode() {
   document.body.classList.remove('dark-mode')
-  document.querySelector('select').style.backgroundImage = 'url(../images/expand-more.svg)';
-  document.querySelector('.search-icon').style.backgroundImage = 'url(../images/icon-search-black.svg)';
-  document.querySelector('.moon-icon').style.backgroundImage = 'url(../images/moon-icon.svg)';
+  document.querySelector('select').style.backgroundImage = 'url(./images/expand-more.svg)';
+  document.querySelector('.search-icon').style.backgroundImage = 'url(./images/icon-search-black.svg)';
+  document.querySelector('.moon-icon').style.backgroundImage = 'url(./images/moon-icon.svg)';
   isDarkMode = false;
 }
 /* FETCH DATA */
