@@ -32,46 +32,13 @@ body {
   font-family: "Nunito Sans", sans-serif;
 }
 
-#theme-toggle {
-  display: none;
-}
-
-label {
-  width: 108px;
-  height: 22px;
-  display: flex;
-  cursor: pointer;
-  font-size: 16px;
-  align-items: end;
-  font-weight: 600;
-  gap: 8px;
-}
-
-/* 🌙 Checkbox is checked → body becomes dark */
-body:has(#theme-toggle:checked) {
+.dark-mode {
   --header-bg: #2b3844;
   --main-bg: #202c36;
   --text-1: #fff;
   --text-2: #fff;
   --shadow: 0 2px 6px rgb(13, 11, 11);
   --shadow-card: 0px 0px 8px rgb(9, 6, 6);
-
-  select {
-    background-image: url(../images/expand-more-white.svg);
-  }
-
-  .search-icon {
-    background-image: url(../images/search.svg);
-  }
-
-  .moon-icon {
-    background-image: url(../images/Path.svg);
-  }
-}
-
-/* Change button too */
-body:has(#theme-toggle:checked) label {
-  color: white;
 }
 
 /* > HEADER */
@@ -99,10 +66,21 @@ header {
   background-image: url(../images/moon-icon.svg);
   background-repeat: no-repeat;
   background-position: center;
+  color: var(--text-1);
 }
 
 h1 {
   font-size: 24px;
   font-weight: 800;
+  color: var(--text-1);
+}
+
+.toggle-button {
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  cursor: pointer;
   color: var(--text-1);
 }

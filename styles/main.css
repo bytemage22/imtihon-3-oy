@@ -50,6 +50,7 @@ main {
     padding: 0;
     width: 100%;
     background-color: var(--header-bg);
+    color: var(--text-1);
   }
 }
 
