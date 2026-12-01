@@ -72,24 +72,22 @@ async function getCountry() {
   }
 }
 
-// GENERATE COUNTRY HTML
 function generateHTML(country) {
 
-  // CURRENCIES
+  document.title = country.name;
+
   const currenciesHTML = country.currencies?.length
     ? country.currencies.map(currency => `
         <span>${currency.name}</span>
       `).join(", ")
     : "No currencies available";
 
-  // LANGUAGES
   const languagesHTML = country.languages?.length
     ? country.languages.map(language => `
         <span>${language}</span>
       `).join(", ")
     : "No languages available";
 
-  // BORDER COUNTRIES
   const bordersHTML = country.borders?.length
     ? country.borders.map(code => {
 
@@ -106,7 +104,6 @@ function generateHTML(country) {
       }).join("")
     : "<span>No bordering countries</span>";
 
-  // INSERT HTML
   document.querySelector(".info-wrapper").innerHTML = `
     <img
       src="${country.flag}"
@@ -192,13 +189,10 @@ async function init() {
       throw new Error("Country code is missing from URL");
     }
 
-    // First fetch all countries
     await getAll();
 
-    // Then fetch selected country
     const country = await getCountry();
 
-    // Finally generate HTML
     generateHTML(country);
 
   } catch (error) {
